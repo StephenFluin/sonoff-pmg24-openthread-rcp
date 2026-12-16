@@ -1,3 +1,3 @@
 .builder/
 artifacts/
-build-arya.log
+*.log
