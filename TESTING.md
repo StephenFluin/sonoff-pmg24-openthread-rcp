@@ -44,4 +44,24 @@ Link quality was the same as SONOFF 2.4.4 at the same TX power, within about 1 d
 node, −1 dB node → border router, over 13–15 links). That is expected: same radio, same power. The firmware is
 about stability, not range.
 
-Longer-term results will be added here.
+## Two days later (2026-12-18)
+
+The OTBR image was swapped once more, 2.5 hours after the flash, to one built with `OT_RCP_RESTORATION_MAX_COUNT=2`
+so that otbr-agent resets the radio in place instead of exiting if it ever stops answering. It has not had to.
+
+| | SkyConnect (MG21, RCP 2.7.2), ~25 h before the swap | This firmware, ~43–46 h after |
+|---|---|---|
+| RCP errors / otbr-agent restarts | n/a (not the subject) | 0 / 0 in 45.6 h |
+| Device downtime while powered (Matter `available`, from Home Assistant history) | 8.8% (2.1% excluding one node stuck the whole window) | 0.03% (5.5 min in 338 device-hours) |
+| Device dropouts | 4 (0.26 per device-day) | 1 (a bulb on old Nanoleaf firmware 3.5.41) |
+| Frames lost after all MAC retries | 0.085% | 0.072% (140 of 194,416) |
+| CCA failures | 0.011% | 0.002% |
+| Median link margin | baseline | +3 dB in, +2 dB out (antenna and placement, not firmware) |
+
+For comparison, SONOFF's 2.4.4 crashed 4 times in its 2.6 hours on this network.
+
+Caveats: traffic was about 3.7× lower after the swap (the earlier window included a lot of pairing and
+diagnostics), the windows are short, and the downtime figures exclude periods when a bulb's wall switch or circuit
+was off. The before/after differences in device availability come from the whole change (radio, antenna,
+position and firmware), not the firmware alone. What the firmware itself is responsible for is the zero RCP
+errors, against SONOFF 2.4.4's four crashes.
